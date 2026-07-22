@@ -1,7 +1,34 @@
 .news-article {
     max-width: 900px;
     margin: 2rem auto;
-    padding: 0 2rem;
+    padding: 2.5rem 3rem;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Post text sits on a white card, so force dark, readable text
+   (the site's default --text-primary is white for the teal background). */
+.news-article,
+.news-article p,
+.news-article span,
+.news-article li,
+.news-article h1,
+.news-article h2,
+.news-article h3,
+.news-article h4,
+.news-article .article-title,
+.news-article .article-lead,
+.news-article .article-content p,
+.news-article .gallery-title,
+.news-article figcaption {
+    color: #1a2332;
+}
+
+.news-article .article-meta,
+.news-article .article-date,
+.news-article .article-category {
+    color: #555;
 }
 
 .article-header {
@@ -229,7 +256,11 @@
 }
 
 @media (max-width: 768px) {
-    .news-article,
+    .news-article {
+        padding: 1.5rem 1.25rem;
+        margin: 1rem;
+    }
+
     .newsdiv {
         padding: 0 1rem;
     }

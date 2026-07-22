@@ -233,6 +233,9 @@ def events3(request):
 
 def events4(request):
     return render(request, "blog/for_events/events4.html")
+
+def events5(request):
+    return render(request, "blog/for_events/events5.html")
 # translations from here !!!
 
 from django.conf import settings
@@ -342,12 +345,19 @@ def post_creator(request):
         # Find the next number for this category
         next_number = get_next_post_number(category)
 
-        # Create the new numbered post
-        create_numbered_post(category, next_number, title_en, title_ge, content_en, content_ge,
-                           main_image_filename, additional_images,
-                           image_captions_en, image_captions_ge)
+        # Create the new numbered post. create_numbered_post returns the number
+        # it actually used (it may bump past a stale number), or raises if it
+        # would overwrite an existing post.
+        try:
+            created_number = create_numbered_post(
+                category, next_number, title_en, title_ge, content_en, content_ge,
+                main_image_filename, additional_images,
+                image_captions_en, image_captions_ge)
+        except FileExistsError as e:
+            messages.error(request, str(e))
+            return redirect('post_creator')
 
-        messages.success(request, f'Post "{title_en}" created as {get_category_prefix(category)}{next_number}!')
+        messages.success(request, f'Post "{title_en}" created as {get_category_prefix(category)}{created_number}!')
         return redirect('post_creator')
 
     return render(request, 'blog/post_creator.html')
@@ -362,71 +372,94 @@ def get_category_prefix(category):
     }
     return prefixes.get(category, 'post')
 
-def get_next_post_number(category):
-    # Read views.py to find existing numbered functions
-    views_path = Path(__file__)
-    with open(views_path, 'r') as f:
-        content = f.read()
-
-    prefix = get_category_prefix(category)
-
-    # Find all existing numbered functions for this category
+def get_template_dir_for_category(category):
+    """Single source of truth for where a category's templates live."""
     if category == 'news':
-        pattern = r'def news(\d+)\('
-    elif category == 'events':
-        pattern = r'def events(\d+)[^r]\('  # Exclude eventsXres
+        return 'blog/news'
+    elif category == 'events' or category == 'gapag_events':
+        return 'blog/for_events'
     elif category == 'publications':
-        pattern = r'def publication(\d+)\('
+        return 'blog/publications'
     elif category == 'gapag_news':
-        pattern = r'def gapag_news(\d+)\('
-    elif category == 'gapag_events':
-        pattern = r'def gapag_events(\d+)\('
-    else:
-        return 1
+        return 'blog/gapag_news'
+    return 'blog'
 
-    matches = re.findall(pattern, content)
-    if matches:
-        numbers = [int(m) for m in matches]
-        return max(numbers) + 1
-    return 1
+def get_used_post_numbers(category):
+    """Collect every number already taken by this category across ALL sources:
+    view functions, URL patterns, and template files. Cross-checking all three
+    means a number is never reused even if the sources have drifted out of sync,
+    which is what previously caused new posts to overwrite existing ones."""
+    prefix = get_category_prefix(category)
+    # Match `prefix<digits>` where the digits are immediately followed by a
+    # non-digit/non-letter boundary. This intentionally excludes variants like
+    # `eventsXres` (a letter follows the digits) while catching events1, news12, etc.
+    number_re = re.compile(rf'\b{re.escape(prefix)}(\d+)(?![\dA-Za-z])')
+
+    numbers = set()
+
+    # 1. View functions in views.py
+    views_path = Path(__file__)
+    try:
+        views_src = views_path.read_text(encoding='utf-8')
+        numbers.update(int(m) for m in re.findall(rf'def {re.escape(prefix)}(\d+)\(', views_src))
+    except OSError:
+        pass
+
+    # 2. URL patterns in urls.py
+    urls_path = Path(settings.BASE_DIR) / 'blog' / 'urls.py'
+    try:
+        urls_src = urls_path.read_text(encoding='utf-8')
+        numbers.update(int(m) for m in re.findall(rf"path\('{re.escape(prefix)}(\d+)/", urls_src))
+    except OSError:
+        pass
+
+    # 3. Template files on disk
+    template_dir = get_template_dir_for_category(category)
+    template_path = Path(settings.BASE_DIR) / 'blog' / 'templates' / template_dir
+    if template_path.is_dir():
+        for f in template_path.glob(f'{prefix}*.html'):
+            m = number_re.fullmatch(f.stem) or re.fullmatch(rf'{re.escape(prefix)}(\d+)', f.stem)
+            if m:
+                numbers.add(int(m.group(1)))
+
+    return numbers
+
+def get_next_post_number(category):
+    used = get_used_post_numbers(category)
+    return (max(used) + 1) if used else 1
 
 def create_numbered_post(category, number, title_en, title_ge, content_en, content_ge,
                         main_image_filename='', additional_images=[],
                         image_captions_en=[], image_captions_ge=[]):
     prefix = get_category_prefix(category)
+    image_base = 'blog/images/'
+    listing_template = 'blog/templates/blog/news/news.html' if category == 'news' else None
+    template_dir = get_template_dir_for_category(category)
 
-    # Determine template directory
-    if category == 'news':
-        template_dir = 'blog/news'
-        image_base = 'blog/images/'
-        listing_template = 'blog/templates/blog/news/news.html'
-    elif category == 'events' or category == 'gapag_events':
-        template_dir = 'blog/for_events'
-        image_base = 'blog/images/'
-        listing_template = None  # Events don't have a listing page yet
-    elif category == 'publications':
-        template_dir = 'blog/publications'
-        image_base = 'blog/images/'
-        listing_template = None
-    elif category == 'gapag_news':
-        template_dir = 'blog/gapag_news'
-        image_base = 'blog/images/'
-        listing_template = None
-    else:
-        template_dir = 'blog'
-        image_base = 'blog/images/'
-        listing_template = None
+    # Safety net: never reuse a number that is already taken in ANY source
+    # (view / url / template). Even if the caller passed a stale number, bump
+    # past every used number so we can never overwrite an existing post.
+    used = get_used_post_numbers(category)
+    if number in used:
+        number = (max(used) + 1) if used else 1
 
     # Create template directory if it doesn't exist
     template_path = Path(settings.BASE_DIR) / 'blog' / 'templates' / template_dir
     template_path.mkdir(parents=True, exist_ok=True)
+
+    # Hard guard: refuse to overwrite an existing template file.
+    template_file = template_path / f'{prefix}{number}.html'
+    if template_file.exists():
+        raise FileExistsError(
+            f'Refusing to overwrite existing post "{template_file.name}". '
+            f'The post numbering is out of sync — no post was created.'
+        )
 
     # Format image paths for static files
     main_image_path = image_base + main_image_filename if main_image_filename else ''
     formatted_additional_images = [image_base + img if img else '' for img in additional_images]
 
     # Create the template file (without main image in the post itself)
-    template_file = template_path / f'{prefix}{number}.html'
     template_content = create_post_template(title_en, title_ge, content_en, content_ge,
                                            '', formatted_additional_images,  # Empty string for main image
                                            image_captions_en, image_captions_ge)
@@ -442,6 +475,8 @@ def create_numbered_post(category, number, title_en, title_ge, content_en, conte
 
     # Add URL pattern to urls.py
     add_url_pattern(prefix, number)
+
+    return number
 
 def create_post_template(title_en, title_ge, content_en, content_ge, main_image_path='', additional_images=[], image_captions_en=[], image_captions_ge=[]):
     # Build gallery section if there are additional images
@@ -621,6 +656,10 @@ def add_view_function(prefix, number, template_dir):
     with open(views_path, 'r') as f:
         content = f.read()
 
+    # Idempotency guard: never add a duplicate view function.
+    if re.search(rf'def {re.escape(prefix)}{number}\(request\)\s*:', content):
+        return
+
     # Find the comment marker for this category
     if prefix == 'news':
         marker = '# for news posts to here !!!'
@@ -676,6 +715,10 @@ def add_url_pattern(prefix, number):
     urls_path = Path(settings.BASE_DIR) / 'blog' / 'urls.py'
     with open(urls_path, 'r') as f:
         lines = f.readlines()
+
+    # Idempotency guard: never add a duplicate URL pattern.
+    if any(f"path('{prefix}{number}/'" in line for line in lines):
+        return
 
     # Find where to insert the new URL pattern
     insert_index = len(lines) - 1

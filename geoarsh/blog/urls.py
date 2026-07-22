@@ -96,6 +96,7 @@ urlpatterns = [
     path('events2res/', views.events2res, name='events2res'),
     path('events3/', views.events3, name='events3'),
     path('events4/', views.events4, name='events4'),
+    path('events5/', views.events5, name='events5'),
 
     # translation thing
 

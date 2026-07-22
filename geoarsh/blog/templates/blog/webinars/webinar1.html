@@ -1,0 +1,111 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    .webinar-article {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1.5rem 4rem;
+    }
+    .webinar-title {
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: #1a2332;
+        line-height: 1.4;
+        margin: 1.5rem 0;
+    }
+    .webinar-video {
+        position: relative;
+        width: 100%;
+        padding-top: 56.25%; /* 16:9 aspect ratio */
+        margin: 2rem 0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        background: #000;
+    }
+    .webinar-video iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+    .webinar-content p {
+        color: #333;
+        font-size: 1.1rem;
+        line-height: 1.9;
+    }
+    .webinar-yt-link {
+        display: inline-block;
+        margin-top: 1.5rem;
+        padding: 0.9rem 1.8rem;
+        background: linear-gradient(135deg, #20b4b9 0%, #1a9399 100%);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 700;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .webinar-yt-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(32, 180, 185, 0.35);
+    }
+    .webinar-footer {
+        margin-top: 3rem;
+    }
+    .back-to-webinars {
+        color: #20b4b9;
+        text-decoration: none;
+        font-weight: 700;
+    }
+    .back-to-webinars:hover {
+        text-decoration: underline;
+    }
+    @media (max-width: 768px) {
+        .webinar-title {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<article class="webinar-article">
+    <h1 class="webinar-title">
+        🎥 წარმოგიდგენთ საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციის ვებინარს:<br>
+        „მენოპაუზა — თანამედროვე მულტიდისციპლინარული ხედვა: ესტროგენდეფიციტიდან სისტემურ ტრანზიციამდე“
+    </h1>
+
+    <div class="webinar-video">
+        <iframe src="https://www.youtube.com/embed/prDVaZ9VtA4"
+                title="GARSH Webinar"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+    </div>
+
+    <div class="webinar-content">
+        <p>
+            🔹 სპიკერები:<br>
+            👩‍⚕️ ელენე ასანიძე<br>
+            ექიმი მეან-გინეკოლოგი, მედიცინის დოქტორი, პროფესორი, საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციის პრეზიდენტი.<br><br>
+            👩‍⚕️ ქეთევან შავლიაშვილი<br>
+            ექიმი (MD, MBA), პრეციზიული მედიცინის ექსპერტი, შუახნის ასაკის ქალთა ჯანმრთელობისა და მენოპაუზის მართვის კლინიკური კონსულტანტი, კლინიკური და ტრანსლაციური მედიცინის დოქტორანტი (PhDc) და ამერიკული პლატფორმა Medea Health-ის დამფუძნებელი.<br><br>
+            🎥 ვებინარში განხილულია მენოპაუზის კლინიკური გამოვლინებები, მართვის თანამედროვე პრინციპები, მულტიდისციპლინური მიდგომები, უახლესი სამეცნიერო მტკიცებულებები და პრაქტიკული რეკომენდაციები.<br><br>
+            მენოპაუზა წარმოდგენილია როგორც ქალის ცხოვრების ბუნებრივი ტრანზიცია, რომელიც გავლენას ახდენს მრავალ ორგანოსა და სისტემაზე და საჭიროებს ინდივიდუალურ, პერსონალიზებულ მიდგომას.<br><br>
+            ▶️ დააკლიკეთ სურათს და უყურეთ ვებინარს ჩვენს YouTube არხზე.<br><br>
+            📌 გამოიწერეთ არხი — ერთად შევქმნათ საქართველოში რეპროდუქციული და სქესობრივი ჯანმრთელობის ახალი მომავალი.
+        </p>
+
+        <a href="https://www.youtube.com/watch?v=prDVaZ9VtA4" target="_blank" rel="noopener" class="webinar-yt-link">
+            ▶️ YouTube-ზე ყურება
+        </a>
+    </div>
+
+    <div class="webinar-footer">
+        <a href="{% url 'webinars' %}" class="back-to-webinars">← ვებინარებზე დაბრუნება</a>
+    </div>
+</article>
+
+{% endblock content %}

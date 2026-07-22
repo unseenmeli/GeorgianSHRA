@@ -214,6 +214,12 @@ def news51(request):
     return render(request, "blog/news/news51.html")
 def news52(request):
     return render(request, "blog/news/news52.html")
+def news53(request):
+    return render(request, "blog/news/news53.html")
+def news54(request):
+    return render(request, "blog/news/news54.html")
+def news55(request):
+    return render(request, "blog/news/news55.html")
 # for news posts to here !!!
 
 def events1(request):
@@ -236,6 +242,17 @@ def events4(request):
 
 def events5(request):
     return render(request, "blog/for_events/events5.html")
+
+# for webinars posts from here !!!
+
+def webinars(request):
+    return render(request, "blog/webinars/webinars.html")
+
+def webinar1(request):
+    return render(request, "blog/webinars/webinar1.html")
+
+# for webinars posts to here !!!
+
 # translations from here !!!
 
 from django.conf import settings

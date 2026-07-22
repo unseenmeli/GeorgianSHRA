@@ -87,6 +87,9 @@ urlpatterns = [
     path('news50/', views.news50, name='news50'),
     path('news51/', views.news51, name='news51'),
     path('news52/', views.news52, name='news52'),
+    path('news53/', views.news53, name='news53'),
+    path('news54/', views.news54, name='news54'),
+    path('news55/', views.news55, name='news55'),
 
     # for news posts to here !!!
 
@@ -97,6 +100,9 @@ urlpatterns = [
     path('events3/', views.events3, name='events3'),
     path('events4/', views.events4, name='events4'),
     path('events5/', views.events5, name='events5'),
+
+    path('education/webinars/', views.webinars, name='webinars'),
+    path('webinar1/', views.webinar1, name='webinar1'),
 
     # translation thing
 

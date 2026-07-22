@@ -1,0 +1,51 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+.events-page-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.events-section-title {
+    text-align: left;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 2rem 0 3rem 0;
+    padding-top: 1rem;
+    letter-spacing: -0.5px;
+}
+
+@media (max-width: 768px) {
+    .events-page-wrapper {
+        padding: 0 1rem;
+    }
+
+    .events-section-title {
+        font-size: 2rem;
+    }
+}
+</style>
+
+<div class="events-page-wrapper">
+<h1 class="events-section-title" data-translation-key="webinars">Webinars</h1>
+
+<div class="news-container" onclick="window.location.href=`{% url 'webinar1' %}`;" style="cursor: pointer;">
+    <a href="{% url 'webinar1' %}">
+        <img src="{% static 'blog/images/downloadsss.jpeg' %}" class="news-image">
+    </a>
+    <div>
+        <h1 class="news-title" data-translation-key="webinar1Title">
+            🎥 წარმოგიდგენთ საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციის ვებინარს: „მენოპაუზა — თანამედროვე მულტიდისციპლინარული ხედვა: ესტროგენდეფიციტიდან სისტემურ ტრანზიციამდე“
+        </h1>
+        <p class="news-text" data-translation-key="webinar1Excerpt">
+            🔹 სპიკერები: ელენე ასანიძე, ქეთევან შავლიაშვილი. ვებინარში განხილულია მენოპაუზის კლინიკური გამოვლინებები, მართვის თანამედროვე პრინციპები და მულტიდისციპლინური მიდგომები.
+        </p>
+    </div>
+</div>
+</div>
+
+{% endblock content %}

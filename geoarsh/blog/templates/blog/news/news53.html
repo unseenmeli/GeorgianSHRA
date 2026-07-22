@@ -1,0 +1,126 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    .language-toggle {
+        position: fixed;
+        top: 100px;
+        right: 30px;
+        background: white;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+    }
+    .lang-btn {
+        display: block;
+        width: 60px;
+        padding: 10px;
+        margin: 5px 0;
+        background: #f8fafc;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+    .lang-btn.active {
+        background: linear-gradient(135deg, #20b4b9 0%, #1a9399 100%);
+        border-color: #20b4b9;
+    }
+    .content-lang {
+        display: none;
+    }
+    .content-lang.active {
+        display: block;
+    }
+    .main-image {
+        width: 100%;
+        max-width: 800px;
+        margin: 2rem auto;
+        display: block;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<div class="language-toggle">
+    <button class="lang-btn active" onclick="switchLanguage('en')">🇬🇧</button>
+    <button class="lang-btn" onclick="switchLanguage('ge')">🇬🇪</button>
+</div>
+
+<div class="content-lang active" id="content-en">
+<article class="news-article">
+    <div class="article-header">
+        <h1 class="article-title">🎓 On June 15, the Georgian Association of Reproductive and Sexual Health took part in an informational and educational conference organized by the Student Association and the Tbilisi Medical Academy.</h1>
+        <div class="article-meta">
+            <span class="article-date">July 22, 2026</span>
+            <span class="article-category">News</span>
+        </div>
+    </div>
+
+    
+
+    <div class="article-content">
+        <p class="article-lead">
+            🎓 On June 15, the Georgian Association of Reproductive and Sexual Health took part in an informational and educational conference organized by the Student Association and the Tbilisi Medical Academy.<br><br>🎓 As part of the conference, the Association's session was dedicated to current issues in reproductive health. The session featured compelling presentations by:<br><br>• Professor Elene Asanidze — Doctor of Medicine, Tbilisi Medical Academy; President of the Georgian Association of Reproductive and Sexual Health;<br>• Maia Tchiokadze — Doctor of Medicine, Assistant Professor at the Georgian-American University;<br>• Ana Jibladze — Obstetrician-Gynecologist, PhD candidate at Tbilisi State University; Head of Relations with Doctoral and Residency Students at the Georgian Association of Reproductive and Sexual Health;<br>• Aleksandre Asanidze — Tbilisi State Medical University; Head of Relations with Medical University Students at the Georgian Association of Reproductive and Sexual Health;<br>• Shorena Gogokhia — Obstetrician-Gynecologist.<br><br>The presentations were followed by an engaging and substantive discussion. Particularly noteworthy were the students' keen interest, in-depth knowledge, and active involvement in the dialogue on reproductive health.<br><br>The Georgian Association of Reproductive and Sexual Health always stands by young people and future physicians, supporting their professional growth and the deepening of their knowledge.<br><br>We believe that sharing modern knowledge, fostering collaboration among professionals, and encouraging students' active participation are essential prerequisites for strengthening the healthcare system and achieving progress and meaningful change in the field of reproductive health.<br><br>We thank the organizers, speakers, and all participants for an interesting and productive gathering.
+        </p>
+    </div>
+    
+
+    <div class="article-footer">
+        <a href="{% url 'news' %}" class="back-to-news">← Back to News</a>
+        <div class="share-buttons">
+            <span>Share:</span>
+            <button class="share-btn" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href))">Facebook</button>
+            <button class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href))">Twitter</button>
+        </div>
+    </div>
+</article>
+</div>
+
+<div class="content-lang" id="content-ge">
+<article class="news-article">
+    <div class="article-header">
+        <h1 class="article-title">🎓15 ივნისს საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციამ მონაწილეობა მიიღო საინფორმაციო-საგანმანათლებლო კონფერენციაში, რომელიც სტუდენტური ასოციაციისა და თბილისის სამედიცინო აკადემიის ორგანიზებით გაიმართა.</h1>
+        <div class="article-meta">
+            <span class="article-date">2026 წლის 22 July</span>
+            <span class="article-category">სიახლეები</span>
+        </div>
+    </div>
+
+    
+
+    <div class="article-content">
+        <p class="article-lead">
+            🎓15 ივნისს საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციამ მონაწილეობა მიიღო საინფორმაციო-საგანმანათლებლო კონფერენციაში, რომელიც სტუდენტური ასოციაციისა და თბილისის სამედიცინო აკადემიის ორგანიზებით გაიმართა.<br>🎓 კონფერენციის ფარგლებში ასოციაციის სესია მიეძღვნა რეპროდუქციული ჯანმრთელობის აქტუალურ საკითხებს. სესიაზე საინტერესო მოხსენებებით წარსდგნენ:<br>• პროფესორი ელენე ასანიძე — მედიცინის დოქტორი, თბილისის სამედიცინო აკადემია, საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციის პრეზიდენტი;<br>• მაია ჭიოკაძე — მედიცინის დოქტორი, ქართულ-ამერიკული უნივერსიტეტის ასისტენტ-პროფესორი.<br>• ანა ჯიბლაძე —ექიმი მეან-გინეკოლოგი,  თსუ-ის დოქტორანტი, საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციის დოქტორანტურისა და რეზიდენტურის სტუდენტებთან ურთიერთობის მიმართულების ხელმძღვანელი;<br> •ალექსანდრე ასანიძე — თსსუ, საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციის სამედიცინო უნივერსიტეტის სტუდენტებთან ურთიერთობის მიმართულების ხელმძღვანელი.<br>• შორენა გოგოხია — ექიმი მეან-გინეკოლოგი<br>მოხსენებებს მოჰყვა საინტერესო და შინაარსიანი დისკუსია. განსაკუთრებით აღსანიშნავია სტუდენტების მაღალი ინტერესი, სიღრმისეული ცოდნა და აქტიური ჩართულობა რეპროდუქციული ჯანმრთელობის საკითხებზე მსჯელობის პროცესში.<br>საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაცია ყოველთვის გვერდით უდგას ახალგაზრდებსა და მომავალ ექიმებს, ხელს უწყობს მათ პროფესიულ განვითარებასა და ცოდნის გაღრმავებას.<br>მიგვაჩნია, რომ თანამედროვე ცოდნის გაზიარება, პროფესიონალთა თანამშრომლობა და სტუდენტების აქტიური ჩართულობა აუცილებელი წინაპირობაა ჯანდაცვის სისტემის გაძლიერებისა და რეპროდუქციული ჯანმრთელობის სფეროში პროგრესისა და ხარისხიანი ცვლილებების მისაღწევად.<br>მადლობას ვუხდით ორგანიზატორებს, მომხსენებლებსა და ყველა მონაწილეს საინტერესო და ნაყოფიერი შეხვედრისთვის.
+        </p>
+    </div>
+    
+
+    <div class="article-footer">
+        <a href="{% url 'news' %}" class="back-to-news">← სიახლეებზე დაბრუნება</a>
+        <div class="share-buttons">
+            <span>გაზიარება:</span>
+            <button class="share-btn" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href))">Facebook</button>
+            <button class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href))">Twitter</button>
+        </div>
+    </div>
+</article>
+</div>
+
+<script>
+function switchLanguage(lang) {
+    document.querySelectorAll('.content-lang').forEach(el => {
+        el.classList.remove('active');
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.getElementById('content-' + lang).classList.add('active');
+    event.target.classList.add('active');
+}
+</script>
+
+{% endblock content %}

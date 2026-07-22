@@ -1,0 +1,160 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    .language-toggle {
+        position: fixed;
+        top: 100px;
+        right: 30px;
+        background: white;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+    }
+    .lang-btn {
+        display: block;
+        width: 60px;
+        padding: 10px;
+        margin: 5px 0;
+        background: #f8fafc;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+    .lang-btn.active {
+        background: linear-gradient(135deg, #20b4b9 0%, #1a9399 100%);
+        border-color: #20b4b9;
+    }
+    .content-lang {
+        display: none;
+    }
+    .content-lang.active {
+        display: block;
+    }
+    .main-image {
+        width: 100%;
+        max-width: 800px;
+        margin: 2rem auto;
+        display: block;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<div class="language-toggle">
+    <button class="lang-btn active" onclick="switchLanguage('en')">🇬🇧</button>
+    <button class="lang-btn" onclick="switchLanguage('ge')">🇬🇪</button>
+</div>
+
+<div class="content-lang active" id="content-en">
+<article class="news-article">
+    <div class="article-header">
+        <h1 class="article-title">🎉 On June 20, the First Congress of the Georgian Association of Reproductive and Sexual Health was successfully held at the Sheraton Grand Tbilisi Metechi Palace Hotel in Tbilisi, Georgia, bringing together more than 250 delegates.</h1>
+        <div class="article-meta">
+            <span class="article-date">July 22, 2026</span>
+            <span class="article-category">News</span>
+        </div>
+    </div>
+
+    
+
+    <div class="article-content">
+        <p class="article-lead">
+            🎉 On June 20, the First Congress of the Georgian Association of Reproductive and Sexual Health was successfully held at the Sheraton Grand Tbilisi Metechi Palace Hotel in Tbilisi, Georgia, bringing together more than 250 delegates.<br>The Congress served as an important academic platform that united physicians, researchers, and healthcare professionals from a wide range of specialties. Participants had the opportunity to engage with the latest scientific evidence, contemporary clinical recommendations, and international perspectives in the field of reproductive and sexual health.<br>The event was distinguished by its high academic standards, multidisciplinary approach, and strong spirit of professional collaboration. It highlighted the importance of knowledge exchange, scientific dialogue, and interdisciplinary cooperation in advancing healthcare and improving patient outcomes.<br>We extend our sincere gratitude to all speakers, participants, and partners whose dedication, engagement, and support contributed to the success of this important event.<br>Together, we are building a future founded on scientific excellence, collaboration, and continuous professional development.
+        </p>
+    </div>
+    
+    <div class="article-gallery">
+        <h2 class="gallery-title">Gallery</h2>
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-june-20-the-first-congress-of-the-georgian-association-of-reproductive-and-sexual-health-was-succ_add1_elje1.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-june-20-the-first-congress-of-the-georgian-association-of-reproductive-and-sexual-health-was-succ_add2_elje2.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-june-20-the-first-congress-of-the-georgian-association-of-reproductive-and-sexual-health-was-succ_add3_elje3.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <div class="article-footer">
+        <a href="{% url 'news' %}" class="back-to-news">← Back to News</a>
+        <div class="share-buttons">
+            <span>Share:</span>
+            <button class="share-btn" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href))">Facebook</button>
+            <button class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href))">Twitter</button>
+        </div>
+    </div>
+</article>
+</div>
+
+<div class="content-lang" id="content-ge">
+<article class="news-article">
+    <div class="article-header">
+        <h1 class="article-title">🎉20 ივნისს, თბილისში, სასტუმრო „შერატონ გრანდ თბილისი მეტეხი პალასში“, წარმატებით გაიმართა საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციის პირველი კონგრესი, რომელსაც 250-ზე მეტი დელეგატი დაესწრო.</h1>
+        <div class="article-meta">
+            <span class="article-date">2026 წლის 22 July</span>
+            <span class="article-category">სიახლეები</span>
+        </div>
+    </div>
+
+    
+
+    <div class="article-content">
+        <p class="article-lead">
+            🎉20 ივნისს, თბილისში, სასტუმრო „შერატონ გრანდ თბილისი მეტეხი პალასში“, წარმატებით გაიმართა საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციის პირველი კონგრესი, რომელსაც 250-ზე მეტი დელეგატი დაესწრო.<br>კონგრესი წარმოადგენდა მნიშვნელოვან აკადემიურ პლატფორმას, რომელმაც გააერთიანა სხვადასხვა სპეციალობის ექიმები, მეცნიერები და ჯანდაცვის სფეროს პროფესიონალები. მონაწილეებს შესაძლებლობა ჰქონდათ გაცნობოდნენ უახლეს სამეცნიერო მონაცემებს, თანამედროვე კლინიკურ რეკომენდაციებსა და საერთაშორისო გამოცდილებას რეპროდუქციული და სქესობრივი ჯანმრთელობის სფეროში.<br>ღონისძიება გამოირჩეოდა მაღალი აკადემიური ხარისხით, მულტიდისციპლინური მიდგომითა და პროფესიული ერთობის სულისკვეთებით. კონგრესმა კიდევ ერთხელ წარმოაჩინა ცოდნის გაზიარების, სამეცნიერო დიალოგისა და პროფესიული თანამშრომლობის მნიშვნელობა.<br>მადლობას ვუხდით ყველა მომხსენებელს, მონაწილესა და პარტნიორს, რომლებმაც თავიანთი ჩართულობითა და მხარდაჭერით შესაძლებელი გახადეს ამ მნიშვნელოვანი ღონისძიების წარმატებით ჩატარება.<br>ჩვენ ერთად ვქმნით ცოდნაზე, თანამშრომლობასა და პროფესიულ განვითარებაზე დაფუძნებულ მომავალს.
+        </p>
+    </div>
+    
+    <div class="article-gallery">
+        <h2 class="gallery-title">გალერეა</h2>
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-june-20-the-first-congress-of-the-georgian-association-of-reproductive-and-sexual-health-was-succ_add1_elje1.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-june-20-the-first-congress-of-the-georgian-association-of-reproductive-and-sexual-health-was-succ_add2_elje2.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-june-20-the-first-congress-of-the-georgian-association-of-reproductive-and-sexual-health-was-succ_add3_elje3.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <div class="article-footer">
+        <a href="{% url 'news' %}" class="back-to-news">← სიახლეებზე დაბრუნება</a>
+        <div class="share-buttons">
+            <span>გაზიარება:</span>
+            <button class="share-btn" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href))">Facebook</button>
+            <button class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href))">Twitter</button>
+        </div>
+    </div>
+</article>
+</div>
+
+<script>
+function switchLanguage(lang) {
+    document.querySelectorAll('.content-lang').forEach(el => {
+        el.classList.remove('active');
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.getElementById('content-' + lang).classList.add('active');
+    event.target.classList.add('active');
+}
+</script>
+
+{% endblock content %}

@@ -1,0 +1,160 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    .language-toggle {
+        position: fixed;
+        top: 100px;
+        right: 30px;
+        background: white;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+    }
+    .lang-btn {
+        display: block;
+        width: 60px;
+        padding: 10px;
+        margin: 5px 0;
+        background: #f8fafc;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+    .lang-btn.active {
+        background: linear-gradient(135deg, #20b4b9 0%, #1a9399 100%);
+        border-color: #20b4b9;
+    }
+    .content-lang {
+        display: none;
+    }
+    .content-lang.active {
+        display: block;
+    }
+    .main-image {
+        width: 100%;
+        max-width: 800px;
+        margin: 2rem auto;
+        display: block;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<div class="language-toggle">
+    <button class="lang-btn active" onclick="switchLanguage('en')">🇬🇧</button>
+    <button class="lang-btn" onclick="switchLanguage('ge')">🇬🇪</button>
+</div>
+
+<div class="content-lang active" id="content-en">
+<article class="news-article">
+    <div class="article-header">
+        <h1 class="article-title">On November 7, 2026, the International Congress on Obesity and Metabolic Health (MNM 2026) took place in Tbilisi. Professor Elene Asanidze, President of the Georgian Association of Reproductive and Sexual Health, was an invited speaker. She delivered a lecture entitled “From PCOS to PMOS: Obesity, Fertility, and Contemporary Approaches to Metabolic Risk Management.”</h1>
+        <div class="article-meta">
+            <span class="article-date">December 10, 2026</span>
+            <span class="article-category">News</span>
+        </div>
+    </div>
+
+    
+
+    <div class="article-content">
+        <p class="article-lead">
+            The congress brought together leading specialists from a range of medical disciplines and distinguished itself through the quality of its scientific programme and its excellent organization. Participants discussed current approaches to the prevention and treatment of obesity, with particular attention to nutritional management, pharmacotherapy, and bariatric surgery.<br><br>We sincerely thank the Georgian Society of Metabolic and Nutritional Medicine, and especially its President, Natia Romashvil, for the invitation. We congratulate the entire organizing team on a successful congress.<br><br>Our association supports all academic societies that uphold high scientific and professional standards. We believe that unity within the medical profession, the exchange of knowledge, and mutual support among colleagues are essential to advancing medicine in Georgia.
+        </p>
+    </div>
+    
+    <div class="article-gallery">
+        <h2 class="gallery-title">Gallery</h2>
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-november-7-2026-the-international-congress-on-obesity-and-metabolic-health-mnm-2026-took-place-in_add1_p59-2.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-november-7-2026-the-international-congress-on-obesity-and-metabolic-health-mnm-2026-took-place-in_add2_p59-3.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-november-7-2026-the-international-congress-on-obesity-and-metabolic-health-mnm-2026-took-place-in_add3_p59-4.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <div class="article-footer">
+        <a href="{% url 'news' %}" class="back-to-news">← Back to News</a>
+        <div class="share-buttons">
+            <span>Share:</span>
+            <button class="share-btn" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href))">Facebook</button>
+            <button class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href))">Twitter</button>
+        </div>
+    </div>
+</article>
+</div>
+
+<div class="content-lang" id="content-ge">
+<article class="news-article">
+    <div class="article-header">
+        <h1 class="article-title">2026 წლის 7 ნოემბერს თბილისში გაიმართა სიმსუქნისა და მეტაბოლური ჯანმრთელობის საერთაშორისო კონგრესი (MNM 2026). კონგრესზე მიწვეული მომხსენებლის სტატუსით წარდგა საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციის პრეზიდენტი, პროფესორი ელენე ასანიძე. მისი მოხსენების თემა იყო „PCOS-დან PMOS-მდე: სიმსუქნე, ფერტილობა და მეტაბოლური რისკების თანამედროვე მართვა“.</h1>
+        <div class="article-meta">
+            <span class="article-date">2026 წლის 10 December</span>
+            <span class="article-category">სიახლეები</span>
+        </div>
+    </div>
+
+    
+
+    <div class="article-content">
+        <p class="article-lead">
+            კონგრესმა მედიცინის სხვადასხვა დარგის წამყვანი სპეციალისტები გააერთიანა და მაღალი სამეცნიერო და ორგანიზაციული დონით გამოირჩეოდა. მონაწილეებმა განიხილეს სიმსუქნის პრევენციისა და მკურნალობის თანამედროვე მიდგომები და განსაკუთრებული ყურადღება დაუთმეს ნუტრიციულ მართვას, ფარმაკოთერაპიასა და ბარიატრიულ ქირურგიას.<br><br>მოწვევისთვის მადლობას ვუხდით საქართველოს მეტაბოლური და ნუტრიციული მედიცინის საზოგადოებას, განსაკუთრებით კი მის პრეზიდენტს, ნათია რომაშვილს. მთელ საორგანიზაციო გუნდს ვულოცავთ კონგრესის წარმატებით ჩატარებას.<br><br>ჩვენი ასოციაცია მხარს უჭერს ყველა აკადემიურ გაერთიანებას, რომელიც თავის საქმიანობაში მაღალ სამეცნიერო და პროფესიულ სტანდარტებს იცავს. გვჯერა, რომ საქართველოში მედიცინის განვითარებას სწორედ პროფესიული ერთობა, ცოდნის გაზიარება და კოლეგების ურთიერთმხარდაჭერა განაპირობებს.
+        </p>
+    </div>
+    
+    <div class="article-gallery">
+        <h2 class="gallery-title">გალერეა</h2>
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-november-7-2026-the-international-congress-on-obesity-and-metabolic-health-mnm-2026-took-place-in_add1_p59-2.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-november-7-2026-the-international-congress-on-obesity-and-metabolic-health-mnm-2026-took-place-in_add2_p59-3.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/on-november-7-2026-the-international-congress-on-obesity-and-metabolic-health-mnm-2026-took-place-in_add3_p59-4.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <div class="article-footer">
+        <a href="{% url 'news' %}" class="back-to-news">← სიახლეებზე დაბრუნება</a>
+        <div class="share-buttons">
+            <span>გაზიარება:</span>
+            <button class="share-btn" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href))">Facebook</button>
+            <button class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href))">Twitter</button>
+        </div>
+    </div>
+</article>
+</div>
+
+<script>
+function switchLanguage(lang) {
+    document.querySelectorAll('.content-lang').forEach(el => {
+        el.classList.remove('active');
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.getElementById('content-' + lang).classList.add('active');
+    event.target.classList.add('active');
+}
+</script>
+
+{% endblock content %}

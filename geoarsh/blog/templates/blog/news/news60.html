@@ -1,0 +1,160 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    .language-toggle {
+        position: fixed;
+        top: 100px;
+        right: 30px;
+        background: white;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+    }
+    .lang-btn {
+        display: block;
+        width: 60px;
+        padding: 10px;
+        margin: 5px 0;
+        background: #f8fafc;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+    .lang-btn.active {
+        background: linear-gradient(135deg, #20b4b9 0%, #1a9399 100%);
+        border-color: #20b4b9;
+    }
+    .content-lang {
+        display: none;
+    }
+    .content-lang.active {
+        display: block;
+    }
+    .main-image {
+        width: 100%;
+        max-width: 800px;
+        margin: 2rem auto;
+        display: block;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<div class="language-toggle">
+    <button class="lang-btn active" onclick="switchLanguage('en')">🇬🇧</button>
+    <button class="lang-btn" onclick="switchLanguage('ge')">🇬🇪</button>
+</div>
+
+<div class="content-lang active" id="content-en">
+<article class="news-article">
+    <div class="article-header">
+        <h1 class="article-title">The international congress “Thrombosis in Clinical Practice” took place on 13–14 November 2026 at the Radisson Blu Iveria Hotel in Tbilisi, Georgia. The congress brought together clinicians and researchers from Georgia and abroad to exchange clinical experience, discuss current challenges in thrombosis management, and review recent scientific advances.</h1>
+        <div class="article-meta">
+            <span class="article-date">December 10, 2026</span>
+            <span class="article-category">News</span>
+        </div>
+    </div>
+
+    
+
+    <div class="article-content">
+        <p class="article-lead">
+            Shorena Chiokadze, PhD, a board member of the Georgian Association of Reproductive and Sexual Health (GARSH) and Head of Laboratory Services at both Koridze Clinic and Health House Clinic, delivered an invited lecture entitled “Thrombophilia Testing in Clinical Practice: Diagnostic Value and Challenges.”<br><br>GARSH supports the continuing professional development of physicians and the exchange of scientific knowledge across disciplines. We welcome our members’ contributions to international scientific meetings, where they share their expertise with colleagues and strengthen collaboration across specialties.
+        </p>
+    </div>
+    
+    <div class="article-gallery">
+        <h2 class="gallery-title">Gallery</h2>
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/the-international-congress-thrombosis-in-clinical-practice-took-place-on-1314-november-2026-at-the-r_add1_p60-2.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/the-international-congress-thrombosis-in-clinical-practice-took-place-on-1314-november-2026-at-the-r_add2_p60-3.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/the-international-congress-thrombosis-in-clinical-practice-took-place-on-1314-november-2026-at-the-r_add3_p60-4.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <div class="article-footer">
+        <a href="{% url 'news' %}" class="back-to-news">← Back to News</a>
+        <div class="share-buttons">
+            <span>Share:</span>
+            <button class="share-btn" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href))">Facebook</button>
+            <button class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href))">Twitter</button>
+        </div>
+    </div>
+</article>
+</div>
+
+<div class="content-lang" id="content-ge">
+<article class="news-article">
+    <div class="article-header">
+        <h1 class="article-title">2026 წლის 13–14 ნოემბერს თბილისში გაიმართა საერთაშორისო ყრილობა „თრომბოზი კლინიკურ პრაქტიკაში“, რომელსაც სასტუმრო „Radisson Blu Iveria“ მასპინძლობდა. ყრილობაში მონაწილეობდნენ ქართველი და მსოფლიოს სხვადასხვა ქვეყნიდან მოწვეული ექსპერტები.</h1>
+        <div class="article-meta">
+            <span class="article-date">2026 წლის 10 December</span>
+            <span class="article-category">სიახლეები</span>
+        </div>
+    </div>
+
+    
+
+    <div class="article-content">
+        <p class="article-lead">
+            ყრილობაზე მოწვეული მომხსენებლის სტატუსით წარდგა მედიცინის აკადემიური დოქტორი შორენა ჭიოკაძე — საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციის გამგეობის წევრი და ქორიძის კლინიკისა და კლინიკა „ჯანმრთელობის სახლის“ ლაბორატორიული სამსახურის ხელმძღვანელი. მისი მოხსენების თემა იყო „თრომბოფილიის დიაგნოსტიკური ღირებულება და გამოწვევები კლინიკურ პრაქტიკაში“.<br><br>ყრილობის ფარგლებში ქართველმა და უცხოელმა ექიმებმა ერთმანეთს გაუზიარეს კლინიკური გამოცდილება, იმსჯელეს თრომბოზის მართვის თანამედროვე გამოწვევებზე და გაეცნენ ამ სფეროში უახლეს სამეცნიერო მიღწევებს.<br><br>საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაცია განსაკუთრებულ მნიშვნელობას ანიჭებს ექიმთა უწყვეტ პროფესიულ განვითარებასა და ცოდნის გაზიარებას. ასოციაცია მიესალმება თავისი წევრების აქტიურ მონაწილეობას საერთაშორისო სამეცნიერო შეხვედრებში, რომლებიც სხვადასხვა დარგის სპეციალისტებს შორის თანამშრომლობის გაღრმავებას უწყობს ხელს.
+        </p>
+    </div>
+    
+    <div class="article-gallery">
+        <h2 class="gallery-title">გალერეა</h2>
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/the-international-congress-thrombosis-in-clinical-practice-took-place-on-1314-november-2026-at-the-r_add1_p60-2.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/the-international-congress-thrombosis-in-clinical-practice-took-place-on-1314-november-2026-at-the-r_add2_p60-3.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/the-international-congress-thrombosis-in-clinical-practice-took-place-on-1314-november-2026-at-the-r_add3_p60-4.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <div class="article-footer">
+        <a href="{% url 'news' %}" class="back-to-news">← სიახლეებზე დაბრუნება</a>
+        <div class="share-buttons">
+            <span>გაზიარება:</span>
+            <button class="share-btn" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href))">Facebook</button>
+            <button class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href))">Twitter</button>
+        </div>
+    </div>
+</article>
+</div>
+
+<script>
+function switchLanguage(lang) {
+    document.querySelectorAll('.content-lang').forEach(el => {
+        el.classList.remove('active');
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.getElementById('content-' + lang).classList.add('active');
+    event.target.classList.add('active');
+}
+</script>
+
+{% endblock content %}

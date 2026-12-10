@@ -220,6 +220,18 @@ def news54(request):
     return render(request, "blog/news/news54.html")
 def news55(request):
     return render(request, "blog/news/news55.html")
+def news56(request):
+    return render(request, "blog/news/news56.html")
+def news57(request):
+    return render(request, "blog/news/news57.html")
+def news58(request):
+    return render(request, "blog/news/news58.html")
+def news59(request):
+    return render(request, "blog/news/news59.html")
+def news60(request):
+    return render(request, "blog/news/news60.html")
+def news61(request):
+    return render(request, "blog/news/news61.html")
 # for news posts to here !!!
 
 def events1(request):

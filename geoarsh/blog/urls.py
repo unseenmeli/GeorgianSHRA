@@ -90,6 +90,12 @@ urlpatterns = [
     path('news53/', views.news53, name='news53'),
     path('news54/', views.news54, name='news54'),
     path('news55/', views.news55, name='news55'),
+    path('news56/', views.news56, name='news56'),
+    path('news57/', views.news57, name='news57'),
+    path('news58/', views.news58, name='news58'),
+    path('news59/', views.news59, name='news59'),
+    path('news60/', views.news60, name='news60'),
+    path('news61/', views.news61, name='news61'),
 
     # for news posts to here !!!
 

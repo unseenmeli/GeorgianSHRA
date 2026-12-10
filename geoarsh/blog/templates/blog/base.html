@@ -190,6 +190,32 @@
       padding: 0.5rem;
     }
 
+    .meddialog-link {
+      display: inline-block;
+      /* align with GARSH text: link padding + logo width + gap */
+      margin-left: calc(0.5rem + 55px + 1rem);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-decoration: none;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: all 0.4s ease;
+    }
+
+    .meddialog-link:hover {
+      text-shadow: 0 3px 15px rgba(255,255,255,0.6);
+      letter-spacing: 1.5px;
+    }
+
+    @media (max-width: 768px) {
+      .meddialog-link {
+        margin-left: calc(0.5rem + 45px + 1rem);
+        font-size: 1.3rem;
+      }
+    }
+
     /* Mobile Menu Styles */
     @media (max-width: 768px) {
       /* Hamburger button */
@@ -547,6 +573,7 @@
             <span class="org-full">Georgian Association of Reproductive and Sexual Health</span>
           </div>
         </a>
+        <a href="https://meddialog.ge" class="meddialog-link" target="_blank" rel="noopener">MedDialog</a>
       </div>
       <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
         <span></span>

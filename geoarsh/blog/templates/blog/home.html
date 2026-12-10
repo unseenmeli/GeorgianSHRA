@@ -293,14 +293,6 @@
         transform: scale(1.08);
     }
 
-    /* Specific image positioning adjustments */
-    .news-card:nth-child(2) .news-card-image img {
-        object-position: center top;
-    }
-
-    .news-card:nth-child(3) .news-card-image img {
-        object-position: center -50px;
-    }
 
     .news-card-badge {
         position: absolute;
@@ -437,17 +429,17 @@
 
         <!-- News Grid -->
         <div class="news-grid-container">
-            <!-- Card 1 - HERO -->
-            <article class="news-card" onclick="window.location.href='{% url 'news55' %}'">
+            <!-- Card 1 - latest -->
+            <article class="news-card" onclick="window.location.href='{% url 'news61' %}'">
                 <div class="news-card-image">
-                    <img src="{% static 'blog/images/the-georgian-association-of-reproductive-and-sexual-health-garsh-is-pleased-to-announce-its-particip_cogece.jpg' %}" alt="COGI 2026 Athens">
-                    <div class="news-card-badge">International</div>
+                    <img src="{% static 'blog/images/two-days-of-engaging-discussions-shared-knowledge-and-clinical-insights_p61-1.jpg' %}" alt="Ovulatory Dysfunction CPD Course">
+                    <div class="news-card-badge">Training</div>
                 </div>
                 <div class="news-card-content">
-                    <h3 class="news-card-title" data-translation-key="news55Title">GARSH at COGI 2026, Athens</h3>
-                    <p class="news-card-excerpt" data-translation-key="homeNews55Paragraph">GARSH to participate in the 34th World Congress on Controversies in Obstetrics, Gynecology & Infertility (COGI 2026) in Athens</p>
+                    <h3 class="news-card-title" data-translation-key="news61Title">Ovulatory Dysfunction CPD Course</h3>
+                    <p class="news-card-excerpt" data-translation-key="homeNews61Paragraph">Accredited CPD course with Reproart on ovulatory dysfunction</p>
                     <div class="news-card-footer">
-                        <span class="news-card-date">November 2026</span>
+                        <span class="news-card-date">December 2026</span>
                         <span class="news-card-link">Read more →</span>
                     </div>
                 </div>
@@ -456,32 +448,32 @@
             <!-- Row 2 - Two cards -->
             <div class="news-row">
                 <!-- Card 2 -->
-                <article class="news-card" onclick="window.location.href='{% url 'news54' %}'">
-                <div class="news-card-image">
-                    <img src="{% static 'blog/images/on-june-20-the-first-congress-of-the-georgian-association-of-reproductive-and-sexual-health-was-succ_elje.jpg' %}" alt="First Congress">
-                    <div class="news-card-badge">Congress</div>
-                </div>
-                <div class="news-card-content">
-                    <h3 class="news-card-title" data-translation-key="news54Title">First Congress of GARSH</h3>
-                    <p class="news-card-excerpt" data-translation-key="homeNews54Paragraph">The First Congress of GARSH was successfully held at the Sheraton Grand Tbilisi Metechi Palace, with over 250 delegates</p>
-                    <div class="news-card-footer">
-                        <span class="news-card-date">June 2026</span>
-                        <span class="news-card-link">Read more →</span>
-                    </div>
-                </div>
-            </article>
-
-                <!-- Card 3 -->
-                <article class="news-card" onclick="window.location.href='{% url 'news53' %}'">
+                <article class="news-card" onclick="window.location.href='{% url 'news60' %}'">
                     <div class="news-card-image">
-                        <img src="{% static 'blog/images/on-june-15-the-georgian-association-of-reproductive-and-sexual-health-took-part-in-an-informational-_el.jpg' %}" alt="Educational Conference">
-                        <div class="news-card-badge">Event</div>
+                        <img src="{% static 'blog/images/the-international-congress-thrombosis-in-clinical-practice-took-place-on-1314-november-2026-at-the-r_p60-1.jpg' %}" alt="Thrombosis in Clinical Practice Congress">
+                        <div class="news-card-badge">Congress</div>
                     </div>
                     <div class="news-card-content">
-                        <h3 class="news-card-title" data-translation-key="news53Title">Educational Conference with Students</h3>
-                        <p class="news-card-excerpt" data-translation-key="homeNews53Paragraph">GARSH took part in an informational and educational conference organized by the Student Association and the Tbilisi Medical Academy</p>
+                        <h3 class="news-card-title" data-translation-key="news60Title">Thrombosis in Clinical Practice Congress</h3>
+                        <p class="news-card-excerpt" data-translation-key="homeNews60Paragraph">Shorena Chiokadze gave an invited lecture on thrombophilia testing</p>
                         <div class="news-card-footer">
-                            <span class="news-card-date">June 2026</span>
+                            <span class="news-card-date">November 2026</span>
+                            <span class="news-card-link">Read more →</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="news-card" onclick="window.location.href='{% url 'news59' %}'">
+                    <div class="news-card-image">
+                        <img src="{% static 'blog/images/on-november-7-2026-the-international-congress-on-obesity-and-metabolic-health-mnm-2026-took-place-in_p59-1.jpg' %}" alt="MNM 2026 Obesity & Metabolic Health Congress">
+                        <div class="news-card-badge">Congress</div>
+                    </div>
+                    <div class="news-card-content">
+                        <h3 class="news-card-title" data-translation-key="news59Title">MNM 2026 Obesity & Metabolic Health Congress</h3>
+                        <p class="news-card-excerpt" data-translation-key="homeNews59Paragraph">Prof. Elene Asanidze was an invited speaker at MNM 2026</p>
+                        <div class="news-card-footer">
+                            <span class="news-card-date">November 2026</span>
                             <span class="news-card-link">Read more →</span>
                         </div>
                     </div>
@@ -491,51 +483,51 @@
             <!-- Row 3 - Three cards -->
             <div class="news-row-three">
                 <!-- Card 4 -->
-                <article class="news-card" onclick="window.location.href='{% url 'news52' %}'">
+                <article class="news-card" onclick="window.location.href='{% url 'news58' %}'">
                     <div class="news-card-image">
-                        <img src="{% static 'blog/images/the-georgian-association-of-reproductive-and-sexual-health-proudly-congratulates-its-team-members-on_name.jpg' %}" alt="Scientific Achievement">
-                        <div class="news-card-badge">Research</div>
+                        <img src="{% static 'blog/images/on-october-30-2026-a-medical-conference-dedicated-to-current-issues-in-womens-reproductive-and-sexua_p58-1.jpg' %}" alt="AMAXA Conference on Women’s Health">
+                        <div class="news-card-badge">Conference</div>
                     </div>
                     <div class="news-card-content">
-                        <h3 class="news-card-title" data-translation-key="news52Title">International Scientific Achievement</h3>
-                        <p class="news-card-excerpt" data-translation-key="homeNews52Paragraph">Team members achieve important international scientific milestone</p>
+                        <h3 class="news-card-title" data-translation-key="news58Title">AMAXA Conference on Women’s Health</h3>
+                        <p class="news-card-excerpt" data-translation-key="homeNews58Paragraph">Conference on women’s reproductive and sexual health organized by AMAXA</p>
                         <div class="news-card-footer">
-                            <span class="news-card-date">2026</span>
+                            <span class="news-card-date">October 2026</span>
                             <span class="news-card-link">Read more →</span>
                         </div>
                     </div>
                 </article>
 
                 <!-- Card 5 -->
-                <article class="news-card" onclick="window.location.href='{% url 'news51' %}'">
+                <article class="news-card" onclick="window.location.href='{% url 'news57' %}'">
                     <div class="news-card-image">
-                        <img src="{% static 'blog/images/on-may-19-a-scientific-conference-was-held-dedicated-to-estrogen-deficiency-conditions-modern-princi_704468199_122164098620716755_6586549130178516903_n.jpg' %}" alt="Estrogen Conference">
+                        <img src="{% static 'blog/images/on-september-2526-2026-the-georgian-urological-association-held-its-annual-congress-bringing-togethe_p57-1.jpg' %}" alt="Georgian Urological Association Annual Congress">
                         <div class="news-card-badge">Conference</div>
                     </div>
                     <div class="news-card-content">
-                        <h3 class="news-card-title" data-translation-key="news51Title">Estrogen-Deficiency Conference</h3>
-                        <p class="news-card-excerpt" data-translation-key="homeNews51Paragraph">Scientific conference on modern principles and reassessment of menopausal hormone therapy</p>
+                        <h3 class="news-card-title" data-translation-key="news57Title">Georgian Urological Association Annual Congress</h3>
+                        <p class="news-card-excerpt" data-translation-key="homeNews57Paragraph">Prof. Elene Asanidze presented on genitourinary syndrome of menopause</p>
                         <div class="news-card-footer">
-                            <span class="news-card-date">May 2026</span>
+                            <span class="news-card-date">September 2026</span>
                             <span class="news-card-link">Read more →</span>
                         </div>
                     </div>
                 </article>
 
                 <!-- Card 6 -->
-                <article class="news-card" onclick="window.location.href='{% url 'news50' %}'">
-                    <div class="news-card-image">
-                        <img src="{% static 'blog/images/members-of-the-georgian-association-of-reproductive-and-sexual-health-were-invited-to-participate-in-a-conference-held-on-march-26-of-this-year-at-hotel-khedi_659156318_122159503850716755_4571823491374851650_n.jpg' %}" alt="Hotel Khedi Conference" style="object-position: center -80px;">
-                        <div class="news-card-badge">Event</div>
-                    </div>
-                    <div class="news-card-content">
-                        <h3 class="news-card-title" data-translation-key="news50Title">Conference at Hotel Khedi</h3>
-                        <p class="news-card-excerpt" data-translation-key="homeNews50Paragraph">GARSH members invited to participate in scientific conference</p>
-                        <div class="news-card-footer">
-                            <span class="news-card-date">March 2026</span>
-                            <span class="news-card-link">Read more →</span>
-                        </div>
-                    </div>
+                <article class="news-card" onclick="window.location.href='{% url 'news56' %}'">
+                <div class="news-card-image">
+                <img src="{% static 'blog/images/on-1213-september-representatives-of-the-georgian-association-of-reproductive-and-sexual-health-part_garsh-infertility35-1.jpg' %}" alt="Infertility 35+ conference">
+                <div class="news-card-badge">Conference</div>
+                </div>
+                <div class="news-card-content">
+                <h3 class="news-card-title" data-translation-key="news56Title">GARSH at the 7th Conference “Infertility 35+”</h3>
+                <p class="news-card-excerpt" data-translation-key="homeNews56Paragraph">GARSH representatives took part in the Seventh International Scientific Conference and Workshop “Infertility 35+”</p>
+                <div class="news-card-footer">
+                <span class="news-card-date">September 2026</span>
+                <span class="news-card-link">Read more →</span>
+                </div>
+                </div>
                 </article>
             </div>
         </div>

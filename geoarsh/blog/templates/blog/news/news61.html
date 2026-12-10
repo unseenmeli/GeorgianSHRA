@@ -1,0 +1,160 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    .language-toggle {
+        position: fixed;
+        top: 100px;
+        right: 30px;
+        background: white;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+    }
+    .lang-btn {
+        display: block;
+        width: 60px;
+        padding: 10px;
+        margin: 5px 0;
+        background: #f8fafc;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+    .lang-btn.active {
+        background: linear-gradient(135deg, #20b4b9 0%, #1a9399 100%);
+        border-color: #20b4b9;
+    }
+    .content-lang {
+        display: none;
+    }
+    .content-lang.active {
+        display: block;
+    }
+    .main-image {
+        width: 100%;
+        max-width: 800px;
+        margin: 2rem auto;
+        display: block;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<div class="language-toggle">
+    <button class="lang-btn active" onclick="switchLanguage('en')">🇬🇧</button>
+    <button class="lang-btn" onclick="switchLanguage('ge')">🇬🇪</button>
+</div>
+
+<div class="content-lang active" id="content-en">
+<article class="news-article">
+    <div class="article-header">
+        <h1 class="article-title">Two days of engaging discussions, shared knowledge, and clinical insights!</h1>
+        <div class="article-meta">
+            <span class="article-date">December 10, 2026</span>
+            <span class="article-category">News</span>
+        </div>
+    </div>
+
+    
+
+    <div class="article-content">
+        <p class="article-lead">
+            On 4–5 December 2026, the Georgian Association of Reproductive and Sexual Health (GARSH) and the Georgian-American Reproductive Clinic Reproart jointly organised an accredited continuing professional development (CPD) course entitled:<br>“Ovulatory Dysfunction: Contemporary Classification, Diagnosis, Management, and Reproductive Options”<br><br>Professors Elene Asanidze and Nato Shamugia led discussions on the contemporary classification of ovulatory dysfunction and the diagnostic role of hormonal assessment and ultrasonography. The programme also addressed the selection of management strategies tailored to patients’ reproductive goals and the principles of ovulation induction.<br><br>The course was characterised by active participation, stimulating professional dialogue, and a valuable exchange of knowledge and clinical experience.<br><br>We extend our sincere thanks to both speakers and all participants for their thoughtful contributions, shared expertise, and constructive collaboration.<br><br>We look forward to our next professional meeting!
+        </p>
+    </div>
+    
+    <div class="article-gallery">
+        <h2 class="gallery-title">Gallery</h2>
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/two-days-of-engaging-discussions-shared-knowledge-and-clinical-insights_add1_p61-2.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/two-days-of-engaging-discussions-shared-knowledge-and-clinical-insights_add2_p61-3.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/two-days-of-engaging-discussions-shared-knowledge-and-clinical-insights_add3_p61-4.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <div class="article-footer">
+        <a href="{% url 'news' %}" class="back-to-news">← Back to News</a>
+        <div class="share-buttons">
+            <span>Share:</span>
+            <button class="share-btn" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href))">Facebook</button>
+            <button class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href))">Twitter</button>
+        </div>
+    </div>
+</article>
+</div>
+
+<div class="content-lang" id="content-ge">
+<article class="news-article">
+    <div class="article-header">
+        <h1 class="article-title">საინტერესო დისკუსიით და გამოცდილების გაზიარებით სავსე ორი დღე!</h1>
+        <div class="article-meta">
+            <span class="article-date">2026 წლის 10 December</span>
+            <span class="article-category">სიახლეები</span>
+        </div>
+    </div>
+
+    
+
+    <div class="article-content">
+        <p class="article-lead">
+            2026 წლის 4–5 დეკემბერს საქართველოს რეპროდუქციული და სქესობრივი ჯანმრთელობის ასოციაციისა და ქართულ-ამერიკული რეპროდუქციული კლინიკა „რეპროარტის“ ერთობლივი ორგანიზებით ჩატარდა უწყვეტი პროფესიული განვითარების აკრედიტებული ტრენინგი:<br>„ოვულატორული დისფუნქცია: თანამედროვე კლასიფიკაცია, დიაგნოსტიკა, მართვა და რეპროდუქციული შესაძლებლობები“<br><br>პროფესორებმა ელენე ასანიძემ და ნატო შამუგიამ მონაწილეებთან ერთად განიხილეს ოვულატორული დისფუნქციის თანამედროვე კლასიფიკაცია, ჰორმონული და ულტრაბგერითი კვლევების როლი დიაგნოსტიკაში, მკურნალობის ტაქტიკის შერჩევა პაციენტის რეპროდუქციული გეგმების გათვალისწინებით და ოვულაციის ინდუქციის პრინციპები.<br><br>ტრენინგი გამოირჩეოდა მონაწილეთა აქტიური ჩართულობით, საინტერესო პროფესიული დისკუსიებითა და ცოდნისა და კლინიკური გამოცდილების გაზიარებით.<br><br>მადლობას ვუხდით მომხსენებლებსა და თითოეულ მონაწილეს საინტერესო მსჯელობისთვის, ღირებული გამოცდილების გაზიარებისა და ნაყოფიერი თანამშრომლობისთვის.<br><br>მომავალ პროფესიულ შეხვედრამდე!
+        </p>
+    </div>
+    
+    <div class="article-gallery">
+        <h2 class="gallery-title">გალერეა</h2>
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/two-days-of-engaging-discussions-shared-knowledge-and-clinical-insights_add1_p61-2.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/two-days-of-engaging-discussions-shared-knowledge-and-clinical-insights_add2_p61-3.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="{% static 'blog/images/two-days-of-engaging-discussions-shared-knowledge-and-clinical-insights_add3_p61-4.jpg' %}" alt="" class="gallery-image">
+                <figcaption></figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <div class="article-footer">
+        <a href="{% url 'news' %}" class="back-to-news">← სიახლეებზე დაბრუნება</a>
+        <div class="share-buttons">
+            <span>გაზიარება:</span>
+            <button class="share-btn" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href))">Facebook</button>
+            <button class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href))">Twitter</button>
+        </div>
+    </div>
+</article>
+</div>
+
+<script>
+function switchLanguage(lang) {
+    document.querySelectorAll('.content-lang').forEach(el => {
+        el.classList.remove('active');
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.getElementById('content-' + lang).classList.add('active');
+    event.target.classList.add('active');
+}
+</script>
+
+{% endblock content %}

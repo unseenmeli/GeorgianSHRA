@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" role="img" aria-labelledby="t d">
+  <title id="t">How a post is published</title>
+  <desc id="d">An editor fills in a bilingual form. The generator picks the next free number, writes a new template file, adds a view and a URL pattern, and adds a card to the news listing. A guard checks views, URLs and template files so no existing post is overwritten. The result is a live page with an EN and GE toggle.</desc>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fafafa"/></marker><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04201c"/><stop offset="1" stop-color="#0b2e3a"/></linearGradient></defs>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect x="1" y="1" width="1198" height="448" rx="22" fill="url(#bg)" stroke="#52525b" stroke-width="2"/>
+  <rect x="40" y="50" width="260" height="190" rx="16" fill="#18181b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="60" y="84" font-size="22" font-weight="700" fill="#fafafa" text-anchor="start">Editor form</text>
+  <text x="60" y="110" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">/create-post/</text>
+  <text x="60" y="132" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">English and Georgian text</text>
+  <text x="60" y="154" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">images with captions</text>
+  <text x="60" y="176" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">a category</text>
+  <rect x="350" y="40" width="440" height="210" rx="16" fill="#18181b" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="370" y="74" font-size="22" font-weight="700" fill="#fafafa" text-anchor="start">Generator</text>
+  <text x="370" y="100" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">1  pick the next free number</text>
+  <text x="370" y="122" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">2  write the page template</text>
+  <text x="370" y="144" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">3  add a view to views.py</text>
+  <text x="370" y="166" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">4  add a path to urls.py</text>
+  <text x="370" y="188" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">5  add a card to the news listing</text>
+  <rect x="850" y="50" width="310" height="190" rx="16" fill="#18181b" stroke="#34d399" stroke-width="2"/>
+  <text x="870" y="84" font-size="22" font-weight="700" fill="#fafafa" text-anchor="start">Live page</text>
+  <text x="870" y="110" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">/newsN/ (or the</text>
+  <text x="870" y="132" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">matching category)</text>
+  <text x="870" y="154" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">with an EN | GE toggle</text>
+  <path d="M304 145 L344 145" stroke="#fafafa" stroke-width="3" stroke-linecap="round" fill="none" marker-end="url(#ah)"/>
+  <path d="M794 145 L844 145" stroke="#fafafa" stroke-width="3" stroke-linecap="round" fill="none" marker-end="url(#ah)"/>
+  <rect x="40" y="300" width="1120" height="100" rx="16" fill="#18181b" stroke="#52525b" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="60" y="334" font-size="20" font-weight="700" fill="#fafafa" text-anchor="start">Collision guard</text>
+  <text x="60" y="358" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">free numbers are checked across view functions, URL patterns and template files,</text>
+  <text x="60" y="380" font-size="14.5" font-weight="400" fill="#d4d4d8" text-anchor="start">and an existing template is never overwritten</text>
+  <text x="24" y="436" font-size="12" font-weight="400" fill="#a1a1aa" text-anchor="start">Conceptual diagram</text>
+  </g>
+</svg>
